@@ -12,4 +12,6 @@ public interface ReportajeRepository extends JpaRepository<Reportaje, Long> {
 	List<Reportaje> findByPublicadoTrueOrderByIdDesc();
 
 	List<Reportaje> findByPublicadoTrueAndCategoriaOrderByIdDesc(Categoria categoria);
+
+	List<Reportaje> findByPublicadoFalseOrderByIdDesc();
 }

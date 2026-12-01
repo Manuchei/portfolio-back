@@ -14,7 +14,11 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-		http.authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.GET, "/api/reportajes", "/api/csrf")
+		http.authorizeHttpRequests(auth -> auth
+				.requestMatchers(HttpMethod.GET, "/api/csrf", "/api/reportajes",
+						"/api/reportajes/{reportajeId}/fotografias", "/api/reportajes/{reportajeId}/portada",
+						"/api/reportajes/{reportajeId}/fotografias/{fotografiaId}/archivo", "/api/inicio",
+						"/api/inicio/imagen", "/api/sobre-mi", "/api/sobre-mi/imagen")
 				.permitAll().requestMatchers("/api/admin/**").hasRole("ADMIN").anyRequest().denyAll())
 				.exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(
 						(request, response, exception) -> response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)))
