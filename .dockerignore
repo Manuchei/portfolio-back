@@ -1,0 +1,9 @@
+target
+uploads
+.git
+.env
+.env.*
+.settings
+.classpath
+.project
+*.log

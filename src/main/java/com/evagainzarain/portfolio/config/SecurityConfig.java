@@ -18,7 +18,7 @@ public class SecurityConfig {
 				.requestMatchers(HttpMethod.GET, "/api/csrf", "/api/reportajes",
 						"/api/reportajes/{reportajeId}/fotografias", "/api/reportajes/{reportajeId}/portada",
 						"/api/reportajes/{reportajeId}/fotografias/{fotografiaId}/archivo", "/api/inicio",
-						"/api/inicio/imagen", "/api/sobre-mi", "/api/sobre-mi/imagen")
+						"/api/inicio/imagen", "/api/sobre-mi", "/api/sobre-mi/imagen", "/api/contacto")
 				.permitAll().requestMatchers("/api/admin/**").hasRole("ADMIN").anyRequest().denyAll())
 				.exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(
 						(request, response, exception) -> response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)))
